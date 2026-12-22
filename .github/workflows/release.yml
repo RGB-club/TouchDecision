@@ -25,4 +25,4 @@ jobs:
           sha256sum TouchDecision.tox > TouchDecision.tox.sha256
           awk -v v="## ${GITHUB_REF_NAME#v}" '$0==v{on=1;next} /^## /{on=0} on' CHANGELOG.md > notes.md
           gh release create "$GITHUB_REF_NAME" --title "TouchDecision ${GITHUB_REF_NAME#v}" --notes-file notes.md \
-            TouchDecision.tox TouchDecision.tox.sha256 examples/weather.tox examples/webcam.tox
+            TouchDecision.tox TouchDecision.tox.json TouchDecision.tox.sha256 examples/weather.tox examples/webcam.tox
