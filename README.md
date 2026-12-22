@@ -5,7 +5,7 @@ answers back as CHOP channels.
 
 ![A question is typed into the TouchDecision parameters, then its channels show the answer while the picture changes](docs/touchdecision.gif)
 
-*Is someone in front of the screen? Is this text readable? Are there more or less than 5 people in the room? Did the user draw a creature, a building or a plant? Where is the cat in the picture?* One `.tox`, no scripting, nothing to install.
+*Is this text readable? Are there more or less than 5 people in the room? Did the user draw a creature, a building or a plant? Where is the cat in the picture?* One `.tox`, no scripting, nothing to install.
 
 - **Answers are numbers.** Probabilities, an option index, a level, a box in UV
   coordinates. Wire them into a Switch, Logic, Lag or Filter CHOP.
