@@ -101,7 +101,7 @@ def build_touchdecision(parent_path="/project1", export=True):
     add(p, "Float", "Interval", "Interval", 5.0, "Seconds between requests in Interval mode.",
         enableExpr="me.par.Mode == 'interval'", **limits(0.1, slider=60))
     add(p, "Float", "Mininterval", "Minimum Interval", 0.5,
-        "Never ask more often than this, in seconds. With the ChopChat provider it is at least 2.",
+        "Never ask more often than this, in seconds.",
         **limits(0.1, slider=10))
     add(p, "Float", "Changethreshold", "Change Threshold", 0.01, "On Change: how far a channel has to move.",
         enableExpr="me.par.Mode == 'change'", **limits(0, slider=1))

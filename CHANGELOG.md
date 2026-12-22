@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- The help text of *Minimum Interval* no longer mentions the 2 second wait
+
 ## 0.1.2
 
 - The ChopChat provider no longer waits 2 seconds between requests; *Minimum Interval* alone sets the pace
