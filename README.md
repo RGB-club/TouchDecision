@@ -3,6 +3,8 @@
 Ask an AI typed questions about your running TouchDesigner project and get the
 answers back as CHOP channels.
 
+![A question is typed into the TouchDecision parameters, then its channels show the answer while the picture changes](docs/touchdecision.gif)
+
 *Is someone in front of the screen? Which of these four scenes fits? How
 energetic is the room, from low to very high? Where in the picture is the
 microphone?* One `.tox`, no scripting, nothing to install.
