@@ -25,8 +25,7 @@ every few seconds, not for tracking every frame.
    [latest release](https://github.com/RGB-club/touchdecision/releases/latest).
 2. Drag it into your network.
 
-Built and tested with TouchDesigner 2025.33550 on Windows. Nothing in it is
-Windows-only, but macOS is not tested yet. The free Non-Commercial license is enough.
+Built and tested with TouchDesigner 2025.33550.
 
 ## Your first question
 
