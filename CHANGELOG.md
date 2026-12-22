@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+- A component that is switched on when the project opens keeps showing a missing or refused key; before, *Status* went back to "Ready" while nothing was asked
+- Requests no longer cost a late frame each: the certificates are read once, not every time
+
 ## 0.1.3
 
 - The help text of *Minimum Interval* no longer mentions the 2 second wait

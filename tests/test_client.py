@@ -50,6 +50,15 @@ def failure(srv, *reply, **kw):
     return info.value
 
 
+def test_certificates_are_read_once(server, monkeypatch):
+    calls, create = [], dc.ssl.create_default_context
+    monkeypatch.setattr(dc.ssl, "create_default_context", lambda: calls.append(1) or create())
+    dc._opener.cache_clear()
+    send(server)
+    send(server)
+    assert len(calls) == 1
+
+
 def test_request_and_result(server):
     result = send(server)
     path, headers, body = server.seen[0]

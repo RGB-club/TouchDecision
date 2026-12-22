@@ -287,6 +287,13 @@ def checks():
     par.Decide.pulse()
     yield 30
     check("missing key", "environment variable NOT_SET_ANYWHERE" in par.Status.eval(), par.Status.eval())
+    par.Mode = "interval"
+    twin = home.copy(comp, name="third")        # starts like a project that is opened
+    yield 40
+    check("a missing key still shows after loading", "NOT_SET_ANYWHERE" in twin.par.Status.eval() and twin.scriptErrors(),
+          twin.par.Status.eval())
+    twin.destroy()
+    par.Mode = "pulse"
     par.Provider = "openrouter"
     yield 2
     check("models per provider", par.Model == "typesafe/jev-1.14", par.Model.eval())

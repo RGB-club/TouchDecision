@@ -1,5 +1,6 @@
 """Providers, keys and the HTTP request. Runs on the worker thread: no TouchDesigner here."""
 
+import functools
 import ipaddress
 import json
 import os
@@ -93,6 +94,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+@functools.lru_cache(maxsize=1)         # reading the certificates holds up TouchDesigner for a frame
 def _opener():
     context = ssl.create_default_context()
     try:                                # macOS: Python finds no system certificates

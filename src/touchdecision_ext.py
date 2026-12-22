@@ -30,7 +30,7 @@ class TouchDecisionExt:
         self.cache = collections.OrderedDict()
         self.meta = dict.fromkeys(META, 0.0)
         self.meta["quota"] = 1.0
-        self.settling = 10                      # frames until edits send events
+        self.settling = 10                      # frames until edits send events, nothing is asked before
         self.job = None                         # what the running request is about
         self.want = False                       # a pulse is waiting for its turn
         self.sent_at = self.answered_at = None
@@ -122,7 +122,7 @@ class TouchDecisionExt:
 
     def due(self, now):
         par = self.ownerComp.par
-        if self.worker.busy or self.auth_failed or now < self.blocked_until or not par.Active:
+        if self.settling or self.worker.busy or self.auth_failed or now < self.blocked_until or not par.Active:
             return False
         floor = par.Mininterval.eval()
         since = now - self.sent_at if self.sent_at is not None else float("inf")
@@ -270,6 +270,7 @@ class TouchDecisionExt:
         self.meta["busy"] = 1.0
 
     def test(self):
+        self.settling = 0
         if self.worker.busy:
             self.status("A request is running, try again in a moment")
             return
