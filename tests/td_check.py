@@ -292,6 +292,7 @@ def checks():
     check("models per provider", par.Model == "typesafe/jev-1.14", par.Model.eval())
     copy = home.copy(comp, name="second")
     yield 3
+    check("the node shows its channels", comp.viewer and comp.par.opviewer.eval() == comp.op("out_channels"), comp.par.opviewer.eval())
     check("a copy works on its own", copy.ext.TouchDecisionExt.worker is not comp.ext.TouchDecisionExt.worker and not copy.errors(recurse=True), copy.errors(recurse=True))
     copy.destroy()
     server.shutdown()

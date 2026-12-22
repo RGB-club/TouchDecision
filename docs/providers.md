@@ -8,9 +8,9 @@
 | Custom | yours | yours | yours |
 
 **ChopChat** passes your request on to TypeSafe with our key. The allowance is per
-account, resets at midnight UTC, and can change. Pictures go at 1024 px at most. The `quota` channel shows what is left. The
-fastest rate is one request every 2 seconds, so for *Continuous* over a whole day use your
-own TypeSafe key.
+account, resets at midnight UTC, and can change. Pictures go at 1024 px at most. The `quota` channel shows what is left.
+At one request every 0.5 seconds 500 last about four minutes, so for *Continuous* use
+your own TypeSafe key.
 
 **OpenRouter** is built to its documentation but not tested with a live account yet.
 Tell us how it goes.

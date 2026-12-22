@@ -202,6 +202,7 @@ def build_touchdecision(parent_path="/project1", export=True):
         o = node(kind, name, 875, -125 * i)
         o.par.label, o.par.connectorder = label, i
         o.inputConnectors[0].connect(source)
+    comp.par.opviewer, comp.viewer = "./out_channels", True  # the node shows its channels
 
     for i, name in enumerate(MODULES):
         script(textDAT, name, name + ".py", -400, -125 * i)

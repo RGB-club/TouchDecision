@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- The ChopChat provider no longer waits 2 seconds between requests; *Minimum Interval* alone sets the pace
+- The node shows its channels, so you see the answers without wiring it first
+
 ## 0.1.1
 
 - With the ChopChat provider, pictures are sent at 1024 px at most, the largest the free allowance takes

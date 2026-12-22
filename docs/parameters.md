@@ -11,7 +11,7 @@ Hover over a parameter in TouchDesigner for the same text in short.
 | Status | | What happened last. |
 | Mode | Pulse | **Pulse**: only when asked. **On Change**: when the state changes. **Interval**: every *Interval* seconds. **Continuous**: again as soon as the answer is there. |
 | Interval | 5 | Seconds, for *Interval* mode. |
-| Minimum Interval | 0.5 | Never ask more often than this, in any mode. At least 2 seconds with ChopChat. |
+| Minimum Interval | 0.5 | Never ask more often than this, in any mode. |
 | Change Threshold | 0.01 | *On Change*: how far a channel has to move. |
 | Image Change | 0.03 | *On Change*: average brightness difference that counts as a new picture. |
 | Callbacks DAT | | See [Callbacks](outputs.md#callbacks). |

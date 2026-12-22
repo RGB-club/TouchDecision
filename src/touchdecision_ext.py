@@ -124,7 +124,7 @@ class TouchDecisionExt:
         par = self.ownerComp.par
         if self.worker.busy or self.auth_failed or now < self.blocked_until or not par.Active:
             return False
-        floor = max(par.Mininterval.eval(), client.PROVIDERS[par.Provider.eval()]["min_interval"])
+        floor = par.Mininterval.eval()
         since = now - self.sent_at if self.sent_at is not None else float("inf")
         if since < floor:
             return False
