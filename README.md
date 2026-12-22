@@ -44,7 +44,7 @@ scene out) and `webcam.tox` (is someone there, and where).
 - The component ships switched off. Nothing is sent until you switch *Active* on
   or press *Test Connection*.
 - Jev can be wrong. Do not let it decide anything that could hurt someone or that
-  has legal or similar consequences for a person.
+  has legal or similar consequences.
 - Pictures of people are personal data. See [Privacy](docs/privacy.md) before you
   point a camera at an audience.
 
