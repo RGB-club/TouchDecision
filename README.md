@@ -5,7 +5,7 @@ answers back as CHOP channels.
 
 ![A question is typed into the TouchDecision parameters, then its channels show the answer while the picture changes](docs/touchdecision.gif)
 
-*Is this text readable? Are there more or less than 5 people in the room? Did the user draw a creature, a building or a plant? Where is the cat in the picture?* One `.tox`, no scripting, nothing to install.
+*Is this text readable? Are there more or less than 10 people in the room? Did the user draw a creature, a building or a plant? Where is the cat in the picture?* One `.tox`, no scripting, nothing to install.
 
 - **Answers are numbers.** Probabilities, an option index, a level, a box in UV
   coordinates. Wire them into a Switch, Logic, Lag or Filter CHOP.
@@ -26,23 +26,6 @@ every few seconds, not for tracking every frame.
 2. Drag it into your network.
 
 Built and tested with TouchDesigner 2025.33550.
-
-## Your first question
-
-1. **Key.** On the *Provider* page press **Get a ChopChat Key** and create an API
-   key in your dashboard (a free account is enough). Set it as the environment
-   variable `CHOPCHAT_API_KEY` and restart TouchDesigner, or see
-   [other ways to store a key](docs/providers.md#where-to-keep-the-key).
-   Press **Test Connection**: *Status* on the *Decide* page says "Connected".
-2. **Question.** On the *Questions* page enter the name `calm` and the question
-   `Is the sea calm?`
-3. **State.** This is what Jev gets to see. Wire a Constant CHOP with a channel
-   `wave_height_m` into the second input.
-4. **Ask.** On the *Decide* page switch **Active** on and press **Decide**.
-
-The first output now has `calm_p_yes`, the probability from 0 to 1, and
-`calm_gate`, which is 1 when the probability is above your threshold. Set *Mode*
-to *On Change* and it asks again whenever the wave height moves.
 
 Two ready-made setups are in [examples](examples): `weather.tox` (numbers in, a
 scene out) and `webcam.tox` (is someone there, and where).
