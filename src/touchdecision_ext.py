@@ -182,7 +182,9 @@ class TouchDecisionExt:
         """(format, bytes, rect) of the image to send."""
         par, top, fit = self.ownerComp.par, self.image_top(), self.ownerComp.op("fit_image")
         top.cook()
-        width, height, rect = ds.image_size(top.width, top.height, par.Imagesize.eval())
+        longest = par.Imagesize.eval()
+        longest = min(longest, client.PROVIDERS[par.Provider.eval()].get("max_side") or longest)
+        width, height, rect = ds.image_size(top.width, top.height, longest)
         fit.par.resolutionw, fit.par.resolutionh = width, height
         fit.cook(force=True)
         if (fit.width, fit.height) != (width, height):

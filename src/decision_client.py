@@ -16,7 +16,7 @@ JEV = ["jev-1.16.0", "jev-1.14.0", "jev-1.13.0"]
 
 PROVIDERS = {
     "chopchat": {"label": "ChopChat", "base": "https://knowledge.chopchat.io", "path": "/v1/decide",
-                 "env": "CHOPCHAT_API_KEY", "models": JEV, "min_interval": 2.0},
+                 "env": "CHOPCHAT_API_KEY", "models": JEV, "min_interval": 2.0, "max_side": 1024},
     "typesafe": {"label": "TypeSafe", "base": "https://api.typesafe.ai", "path": "/v1/systemone",
                  "env": "TYPESAFE_API_KEY", "models": JEV, "min_interval": 0.0},
     "openrouter": {"label": "OpenRouter", "base": "https://openrouter.ai/api", "path": "/v1/systemone",

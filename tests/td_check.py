@@ -77,6 +77,14 @@ def jpeg_size(raw):
         f.seek(length - 2, 1)
 
 
+def ds_size(comp):
+    """What the next picture would be sent at."""
+    ext = comp.ext.TouchDecisionExt
+    kind, raw, rect = ext.capture()
+    fit = comp.op("fit_image")
+    return fit.width, fit.height, rect
+
+
 def checks():
     """Each yield waits that many frames."""
     import base64
@@ -217,6 +225,16 @@ def checks():
     check("score", chan("mood_value") == 1 and chan("mood_level") == 2, comp.Channels())
     check("box", chan("ball_present") == 1 and abs(chan("ball_x0") - 0.25) < 1e-5
           and 0.5 <= chan("ball_y0") < chan("ball_y1") <= 1, [chan("ball_" + c) for c in ("x0", "y0", "x1", "y1")])
+    par.Provider, par.Baseurl = "chopchat", ""
+    picture.par.resolutionw, picture.par.resolutionh = 2000, 1000
+    par.Imagesize = 1568
+    yield 2
+    width, height, _ = ds_size(comp)
+    check("ChopChat pictures stop at 1024 px", (width, height) == (1024, 512), (width, height))
+    par.Provider, par.Baseurl, par.Keysource, par.Apikey = "custom", "http://127.0.0.1:%d" % server.server_port, "par", "test-key"
+    par.Imagesize = 512
+    picture.par.resolutionw, picture.par.resolutionh = 1000, 100
+    yield 2
     par.Imageformat = "png"
     yield 35
     count = len(seen)

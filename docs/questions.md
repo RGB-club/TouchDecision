@@ -47,5 +47,5 @@ the *Decide* page tells you when something does not fit, and nothing is sent the
 ## Limits
 
 2 to 255 options per question. With the ChopChat provider: 32 questions (each Box
-counts as two while *Check Box Presence* is on), 64 KB of text and one picture per
-request.
+counts as two while *Check Box Presence* is on), 64 KB of text and one picture of
+at most 1024 px per request.

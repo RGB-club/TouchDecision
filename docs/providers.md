@@ -8,7 +8,7 @@
 | Custom | yours | yours | yours |
 
 **ChopChat** passes your request on to TypeSafe with our key. The allowance is per
-account, resets at midnight UTC, and can change. The `quota` channel shows what is left. The
+account, resets at midnight UTC, and can change. Pictures go at 1024 px at most. The `quota` channel shows what is left. The
 fastest rate is one request every 2 seconds, so for *Continuous* over a whole day use your
 own TypeSafe key.
 

@@ -52,7 +52,7 @@ between versions. Test before a show.
 | --- | --- | --- |
 | Enable Images | off | Sends one picture with every request and allows Box questions. |
 | Image TOP | | Used when input 3 is not wired. |
-| Image Size | 512 | Longest side in pixels, 280 to 1568. The aspect stays; a side under 280 is padded with black. |
+| Image Size | 512 | Longest side in pixels, 280 to 1568, with the ChopChat provider at most 1024. The aspect stays; a side under 280 is padded with black. |
 | Image Format, JPEG Quality | JPEG, 80 | PNG is larger and exact. |
 | Check Box Presence | on | Asks a hidden yes/no question with every Box. |
 

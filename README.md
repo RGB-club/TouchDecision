@@ -70,6 +70,11 @@ scene out) and `webcam.tox` (is someone there, and where).
 The component is built from the files in `src/`. [AGENTS.md](AGENTS.md) explains the
 structure, the build and the tests. Bug reports and pull requests are welcome.
 
+## Made with
+
+TouchDecision was built with [ChopChat](https://chopchat.io), the TouchDesigner
+assistant, and [Claude Code](https://claude.com/claude-code).
+
 ## License
 
 [MIT](LICENSE), © RGB Club FlexCo. TouchDecision is an independent project, not
