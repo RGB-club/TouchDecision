@@ -2,15 +2,22 @@
 
 | Provider | Key | Cost | Models |
 | --- | --- | --- | --- |
-| ChopChat | [chopchat.io dashboard](https://chopchat.io/dashboard/ide), free account | free daily allowance, currently 500 requests | Jev 1.16, 1.14, 1.13 |
+| ChopChat | [chopchat.io dashboard](https://chopchat.io/dashboard/ide), free account | free daily allowance, currently 250 requests; more with a subscription | Jev 1.16, 1.14, 1.13 |
 | TypeSafe | [typesafe.ai](https://typesafe.ai) | see TypeSafe's price list; $0.042 per million input tokens when this was written, answers free | Jev 1.16, 1.14, 1.13 |
 | OpenRouter | [openrouter.ai](https://openrouter.ai) | see OpenRouter | Jev 1.14, 1.13 |
 | Custom | yours | yours | yours |
 
 **ChopChat** passes your request on to TypeSafe with our key. The allowance is per
 account, resets at midnight UTC, and can change. Pictures go at 1024 px at most. The `quota` channel shows what is left.
-At one request every 0.5 seconds 500 last about four minutes, so for *Continuous* use
-your own TypeSafe key.
+
+| | Per day | Enough for |
+| --- | --- | --- |
+| Free account | 250 requests | 250 requests, fewer if they carry very long texts (at most 1 million tokens) |
+| Subscriber | 2 million tokens | about 6,500 short text requests, 2,600 pictures at 512 x 288 or 1,000 at 1024 x 576 |
+
+A short text request every 15 seconds can run all day with a subscription. For *Continuous*
+use your own TypeSafe key: at one request every 0.5 seconds, 250 last about two minutes
+and a subscriber's allowance less than an hour.
 
 **OpenRouter** is built to its documentation but not tested with a live account yet.
 Tell us how it goes.
