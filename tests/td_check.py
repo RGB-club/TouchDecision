@@ -118,6 +118,12 @@ def checks():
     check("sequence parameters", par.Q0name == "question" and par.Q0threshold == 0.5 and par.Q0active == True,
           [p.name for p in comp.customPars if p.name.startswith("Q")])
     check("no errors", not comp.errors(recurse=True), comp.errors(recurse=True))
+    about = comp.op("about").text if comp.op("about") else ""
+    missing = [n for n in ("Enableimages", "Statedat", "Statechop", "Imagetop", "Context", "Keysource", "Keyenv", "Keyfile",
+                           "Apikey", "Provider", "Active", "Mode", "Decide", "Status", "Questionsdat", "Logrequests",
+                           "Createcallbacks", "Q0name", "Q0type", "Q0instructions", "Q0options", "Q0threshold",
+                           "Q0hysteresis", "Q0active") if n not in about or getattr(par, n, None) is None]
+    check("about names real parameters", about and not missing, missing)
     check("inputs and outputs", (len(comp.inputConnectors), len(comp.outputConnectors)) == (3, 3))
     check("meta channels", chan("busy") == 0 and chan("quota") == 1, comp.Channels())
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- An *about* DAT inside the component says what it is, how to write questions and what comes out, for people and AI agents that look inside
+
 ## 0.1.4
 
 - A component that is switched on when the project opens keeps showing a missing or refused key; before, *Status* went back to "Ready" while nothing was asked

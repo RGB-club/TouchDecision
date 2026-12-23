@@ -18,7 +18,7 @@ MODULES = ("decision_version", "decision_questions", "decision_state", "decision
 def source_hash():
     """Of everything that goes into the .tox, independent of line endings."""
     digest = hashlib.sha256()
-    names = sorted(n for n in os.listdir(os.path.join(ROOT, "src")) if n.endswith(".py"))
+    names = sorted(n for n in os.listdir(os.path.join(ROOT, "src")) if n.endswith((".py", ".md")))
     for path in [os.path.join(ROOT, "build_touchdecision.py")] + [os.path.join(ROOT, "src", n) for n in names]:
         with open(path, "rb") as f:
             digest.update(f.read().replace(b"\r\n", b"\n"))
@@ -178,6 +178,10 @@ def build_touchdecision(parent_path="/project1", export=True):
         dat.text = read(source)
         dat.par.language = "python"
         return dat
+
+    # For people and AI agents that look inside
+    about = node(textDAT, "about", 0, 125)
+    about.text = read("about.md")
 
     for i, (kind, name, label) in enumerate([(inDAT, "in_state", "State"), (inCHOP, "in_values", "Values"),
                                              (inTOP, "in_image", "Image")]):

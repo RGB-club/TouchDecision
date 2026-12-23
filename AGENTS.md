@@ -8,6 +8,7 @@ only, nothing to install, one `.tox`.
 | `src/decision_*.py` | Plain Python without TouchDesigner: questions, state, client (providers, keys, HTTP), worker thread, outputs |
 | `src/touchdecision_ext.py` | The extension. The only module that touches operators, main thread only |
 | `src/on_*.py`, `src/script_channels.py`, `src/callbacks_template.py` | Small DATs |
+| `src/about.md` | The `about` DAT: what an AI agent or a person reads when they look inside. Keep it in step with the parameters and channels |
 | `build_touchdecision.py` | Creates parameters and network, writes `TouchDecision.tox` and its `.json` |
 | `tests/test_*.py` | `python -m pytest` outside TouchDesigner |
 | `tests/td_check.py` | Builds the component and checks it inside TouchDesigner against a fake Jev |
