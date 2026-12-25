@@ -65,7 +65,9 @@ From your own scripts: `op('touchDecision').Decide()` asks now, and
 
 ## Errors
 
-The message is in *Status* and on the component.
+The message is in *Status* and on the component. When the last free decision of the day
+is used, the component shows a warning until the allowance resets, and the outputs keep
+the last answer. In TouchDesigner builds without script warnings only *Status* and `quota` say so.
 
 | Code | Why | What happens |
 | --- | --- | --- |

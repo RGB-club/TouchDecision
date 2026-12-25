@@ -32,7 +32,7 @@ def check(name, ok, got=""):
 
 class FakeJev(http.server.BaseHTTPRequestHandler):
     """Answers every question type; noul follows the state's 'level'."""
-    seen, delay, error = [], 0.0, None
+    seen, delay, error, quota = [], 0.0, None, {}
 
     def do_POST(self):
         cls = FakeJev
@@ -58,6 +58,8 @@ class FakeJev(http.server.BaseHTTPRequestHandler):
         raw = json.dumps(reply).encode()
         self.send_response(status)
         self.send_header("Content-Length", str(len(raw)))
+        for name, value in cls.quota.items():
+            self.send_header(name, value)
         self.end_headers()
         self.wfile.write(raw)
 
@@ -288,6 +290,29 @@ def checks():
     par.Testconnection.pulse()
     yield 30
     check("test connection", par.Status.eval().startswith("Connected: jev-1.16.0"), par.Status.eval())
+
+    # The last free decision of the day
+    FakeJev.quota = {"X-Decide-Limit": "250", "X-Decide-Remaining": "0", "X-Decide-Reset": "2"}
+    count = len(seen)
+    par.Decide.pulse()
+    yield from wait(count + 1)
+    shown = comp.scriptErrors()
+    check("a used up allowance shows a warning, not an error", "Warning" in shown and "used up" in shown
+          and "Error" not in shown and chan("error") == 0 and chan("quota") == 0, (shown, comp.Channels()))
+    FakeJev.quota = {}
+    par.Decide.pulse()
+    yield 45
+    check("nothing is asked until the reset", len(seen) == count + 1 and comp.scriptErrors(), len(seen) - count)
+    yield from wait(count + 2)
+    check("the pulse is answered after the reset", len(seen) == count + 2 and not comp.scriptErrors(), len(seen) - count)
+    FakeJev.quota = {"X-Decide-Limit": "250", "X-Decide-Remaining": "0", "X-Decide-Reset": "1"}
+    par.Decide.pulse()
+    yield from wait(count + 3)
+    warned = "used up" in comp.scriptErrors()
+    yield 90
+    check("the reset alone removes the warning", warned and not comp.scriptErrors() and chan("quota") == 1
+          and par.Status == "Ready", (warned, comp.scriptErrors(), par.Status.eval()))
+    FakeJev.quota = {}
     par.Keysource, par.Keyenv = "env", "NOT_SET_ANYWHERE"
     yield 2
     par.Decide.pulse()

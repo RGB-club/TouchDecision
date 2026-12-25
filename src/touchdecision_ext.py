@@ -37,6 +37,7 @@ class TouchDecisionExt:
         self.last_look = None                   # the state of the last request
         self.next_look = 0.0                    # when On Change compares again
         self.blocked_until, self.failures, self.auth_failed = 0.0, 0, False
+        self.quota_reset = None                 # when a used up allowance starts again
         ownerComp.clearScriptErrors(recurse=False)
         self.refresh_provider()
         self.refresh_questions()
@@ -65,6 +66,7 @@ class TouchDecisionExt:
         if name in ("Status", "Version"):
             return
         self.blocked_until, self.failures, self.auth_failed = 0.0, 0, False
+        self.quota_reset = None
         self.meta["error"] = 0.0                # the edit may be the fix
         self.ownerComp.clearScriptErrors(recurse=False)
         if name == "Provider":
@@ -111,6 +113,11 @@ class TouchDecisionExt:
             if stale != self.meta["stale"]:
                 self.meta["stale"] = stale
                 dirty = True
+        if self.quota_reset is not None and now >= self.quota_reset:
+            self.quota_reset, self.meta["quota"] = None, 1.0
+            self.ownerComp.clearScriptErrors(recurse=False)
+            self.status("Ready")
+            dirty = True
         if self.due(now):
             self.want = False
             self.send()
@@ -323,6 +330,7 @@ class TouchDecisionExt:
 
     def succeed(self, result):
         self.failures, self.auth_failed, self.blocked_until = 0, False, 0.0
+        self.quota_reset = None
         self.meta.update(error=0.0, latency=result["latency"], cost=result["cost"])
         self.ownerComp.clearScriptErrors(recurse=False)
         self.status("OK")
@@ -330,12 +338,14 @@ class TouchDecisionExt:
             left, reset = result["quota"]
             self.meta["quota"] = left
             if left <= 0:
-                self.blocked_until = time.monotonic() + (reset or 60.0)
+                self.blocked_until = self.quota_reset = time.monotonic() + (reset or 60.0)
                 self.status("OK. Today's free decisions are used up")
+                self.warn("Today's free decisions are used up, the outputs keep the last answer until the reset")
 
     def fail(self, code, message, retry_after=None):
         """Errors never clear the last good answer."""
         self.meta["error"] = 1.0
+        self.quota_reset = None
         if code == "auth":
             self.auth_failed = True             # until a parameter changes or a pulse
         elif code != "timeout":
@@ -345,6 +355,11 @@ class TouchDecisionExt:
         self.ownerComp.clearScriptErrors(recurse=False)
         self.ownerComp.addScriptError("TouchDecision %s: %s" % (code, message))
         self.callback("onError", code, message)
+
+    def warn(self, text):
+        """A warning on the node. clearScriptErrors removes it too."""
+        if hasattr(self.ownerComp, "addScriptWarning"):     # older builds only have errors
+            self.ownerComp.addScriptWarning("TouchDecision: " + text)
 
     # ---- Writing ----------------------------------------------------------
 

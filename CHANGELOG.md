@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6
+
+- When today's free decisions are used up, the component shows a warning until they reset; before, only *Status* and the `quota` channel said so
+
 ## 0.1.5
 
 - An *about* DAT inside the component says what it is, how to write questions and what comes out, for people and AI agents that look inside

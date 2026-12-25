@@ -1,7 +1,7 @@
 {
-  "version": "0.1.5",
-  "sha256": "b9791c5f90ebf2d04a4aec52042802e1b7e375fe248ee976c3fddc2ca8553476",
-  "sources": "0bf445effdf7b414d90121916d47d7f3979a4c37e4216b97a994eef18b1648a5",
+  "version": "0.1.6",
+  "sha256": "4b278613e8d10dfcaeb47f2d7c8f056a545ca7413011b85852cb9742bd34d4ec",
+  "sources": "b1edcadce5449bc1ddbd63771d21780878613f148a7fa3776efbf221aab94be7",
   "touchdesigner": "099.2025.33550",
   "active": false,
   "apikey": false

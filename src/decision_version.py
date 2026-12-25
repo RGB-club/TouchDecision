@@ -1,3 +1,3 @@
 """The one place the version lives. The release tag must be v<VERSION>."""
 
-VERSION = "0.1.5"
+VERSION = "0.1.6"
